@@ -1,0 +1,41 @@
+import streamlit as st
+
+TXT_BEFORE_BULLET_POINTS = """
+This is a web app for generating PDF files from Csv or Excel files. The app 
+generates a PDF file by having a page with a header and a number of blank pages
+specified in *Pages* column. The submitted Excel/Csv file must contain two fields 
+named **Header** and **Pages**.
+"""
+BULLET_POINTS = """
+- *Header* ->  Specifies the title shown only on the first page of a section.
+- *Pages* -> Specifies the total number of pages generated for that header, 
+including the header page itself.
+"""
+TXT_AFTER_BULLET_POINTS = """
+Any additional pages beyond the first are generated as blank pages(without the header). 
+Each page will have a small footer as it's respective header name.
+**Important:** Each header file can have at most **15 pages**. If more than 15 pages
+are required, please split the content into multiple headers.
+"""
+
+st.title("PDF Generator")
+st.write(TXT_BEFORE_BULLET_POINTS)
+st.write(BULLET_POINTS)
+st.write(TXT_AFTER_BULLET_POINTS)
+
+col1, col2 = st.columns(2, gap="medium")
+with col1:
+    st.image("images_to_display/with_lines.png",
+         width=300, caption="with lines")
+with col2:
+    st.image("images_to_display/without_lines.png",
+         width=300, caption="without lines")
+
+user_selection = st.radio(label="Select the type of PDF file you would like to see",
+                          options=["With Lines", "Without Lines"], index=None)
+if user_selection:
+    file_to_parse = st.file_uploader(label="Select file to upload", type=["xlsx ", "csv"])
+
+    if file_to_parse:
+        st.download_button(label="Download you PDF File", data="output.pdf",
+                    file_name="generated_pdf_file")
