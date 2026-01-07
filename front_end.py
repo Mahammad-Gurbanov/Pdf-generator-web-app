@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 
 TXT_BEFORE_BULLET_POINTS = """
 This is a web app for generating PDF files from Csv or Excel files. The app 
@@ -15,7 +16,9 @@ TXT_AFTER_BULLET_POINTS = """
 Any additional pages beyond the first are generated as blank pages(without the header). 
 Each page will have a small footer as it's respective header name.
 **Important:** Each header file can have at most **15 pages**. If more than 15 pages
-are required, please split the content into multiple headers.
+are required, please split the content into multiple headers. Total number of 
+required PDF pages *shouldn't exceed 200 pages*. If it does please consider 
+creating multiple PDF files.
 """
 
 st.title("PDF Generator")
