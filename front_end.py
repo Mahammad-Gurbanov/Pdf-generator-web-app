@@ -21,6 +21,39 @@ required PDF pages *shouldn't exceed 200 pages*. If it does please consider
 creating multiple PDF files.
 """
 
+
+def create_df(file_obj):
+    """ Creates a df object out of a .csv or .xlsx file."""
+    if file_obj.name.endswith(".csv"):
+        df = pd.read_csv(file_obj)
+    elif file_obj.name.endswith(".xlsx"):
+        df = pd.read_excel(file_obj)
+    else:
+        raise Exception()
+    return df
+
+
+def validate_data(df_local):
+    """
+    Validates the data frame, by checking if it satisfies the necessary
+    conditions. If it doesn't, shows and adequate error message to the user and
+    stops program execution.
+    """
+    if not backend.has_required_columns(df_local):
+        st.error("The file does not contain the required fields of "
+                 "\"Header\" and \"Pages\".")
+        st.stop()
+
+    if not backend.sections_within_page_limit(df_local):
+        st.error("A section can not contain more than 15 pages.")
+        st.stop()
+
+    if not backend.has_valid_page_count(df_local):
+        st.error("The file can not contain more than 200 pages.")
+        st.stop()
+
+
+
 st.title("PDF Generator")
 st.write(TXT_BEFORE_BULLET_POINTS)
 st.write(BULLET_POINTS)
